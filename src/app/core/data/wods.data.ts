@@ -3,186 +3,223 @@ import { DayWods } from '../models/wod.model';
 export const WODS_DATA: DayWods = {
   domingo: [
     {
-      titulo: 'DESCANSO',
-      contenido: `Box Cerrado / Open Box`
+      titulo: 'Warmup',
+      contenido: `*2 ROUNDS*
+25ft Single Arm KB or DB Farmer Carry (each/light)
+8 Alternating Dead Bugs
+6 Scap Push Ups
+6 Alternating KB or DB Hang Cleans (Light)`
+    },
+    {
+      titulo: 'Custom Metcon (Rondas)',
+      contenido: `Complete as many rounds as possible in 15 mins of:
+100 ft Kettlebell Front Rack Carry, 24/16
+100 ft Kettlebell Farmer Carry, 24/16
+100 ft Kettlebell Overhead Carry, 24/16`
+    },
+    {
+      titulo: 'Skill',
+      contenido: `For quality:
+Elbow Plank Hold, 3 mins
+Every break complete 15 Dips (Ring, Bar or Box).
+For an extra challenge start and end with 15 dips.`
     },
   ],
   lunes: [
     {
       titulo: 'Warmup',
-      contenido: `*2 ROUNDS*
-10 Alternating Samson Lunges
-10 Alternating Toe Touches (standing, opposite hand to foot)
-10 Good Mornings (hands behind head)
-10 Air Squats (controlled, full ROM)`
+      contenido: `*2 ROUND*
+8 Alternating Samson Lunges
+10 Arm Circles
+5 Inchworms
+5 Air Squats
+Then Into... (PVC OR EMPTY BAR)
+3 Snatch Grip Deadlifts
+3 Muscle Snatches
+3 Hang Power Snatches
+3 Front Squats
+3 Push Press
+3 Hang Power Cleans + 3 Push Jerks`
     },
     {
-      titulo: 'Weightlifting (Deadlift)',
-      contenido: `Deadlift 6-6-6
-Use the heaviest weight you can for each set.
-Rest as needed between sets.`
+      titulo: 'Custom Metcon (Reps)',
+      contenido: `In 6 mins, for max reps of:
+150 Double Unders or 300 Single Unders
+max reps in remaining time Power Snatches, 52.5/35
+*Rest 2 mins*
+-- then --
+In 6 mins, for max reps of:
+150 Double Unders or 300 Single Unders
+max reps in remaining time Clean & Jerks, 52.5/35
+*Rest 2 mins*
+-- then --
+In 6 mins, for max reps of:
+150 Double Unders or 300 Single Unders
+max reps in remaining time Lateral Burpee Over Bars`
     },
     {
-      titulo: 'Custom Metcon',
-      contenido: `*For time:*
-*EMOM 16*
-1. 15/12 Cal Row
-2. 15 Kettlebell Swings, 24/16
-3. Max Air Squats
-4. Rest`
+      titulo: 'Accesorio',
+      contenido: `*4 rounds for quality of:*
+12 Dumbbell Hammer Curls, pick load
+15 Banded Tricep Push Downs
+20 Russian Twists
+*Rest 1 min*`
     },
   ],
   martes: [
     {
       titulo: 'Warmup',
-      contenido: `20m A-Skips
-20m High Knees
-20m Butt Kicks
-then into
-*2 ROUNDS*
-1 min Cardio
-5 Ring Rows
-5 Push Ups (Athlete's Level)`
+      contenido: `*2 ROUNDS*
+10 Alternating Samson Lunges
+10 Glute Bridges
+5 Kang Squats
+5 PVC Front Squats (:02 Pause at Bottom)
+5 Scap Push Ups`
+    },
+    {
+      titulo: 'Weightlifting (Front Squat)',
+      contenido: `Front Squat 6x3
+Use the same weight for each set.
+Rest 1 min between sets.
+*Use the same Moderate-Heavy weight across all 6 sets`
     },
     {
       titulo: 'Custom Metcon',
       contenido: `*For time:*
-100 x 50ft Shuttle Runs or 1 Mile Run
-50 Strict Pull-ups
-100 Push-ups
-*Time cap: 26 mins*
-They can break up the repetitions as needed to complete the work.`
-    },
-    {
-      titulo: 'Skill',
-      contenido: `For quality:
-Handstand Hold, 1:30
-Elbow Plank Hold, 1:30
-Top Ring Dip Hold, 1:30
-Handstand Hold, 1 min
-Elbow Plank Hold, 1 min
-Top Ring Dip Hold, 1 min
-Handstand Hold, 30 secs
-Elbow Plank Hold, 30 secs
-Top Ring Dip Hold, 30 secs`
+100 ft Kettlebell Walking Lunge, 24/16
+4 Wall Walks
+28 Kettlebell Swings, 24/16
+4 Wall Walks
+100 ft Kettlebell Walking Lunge, 24/16
+4 Wall Walks
+28 Kettlebell Swings, 24/16
+4 Wall Walks
+100 ft Kettlebell Walking Lunge,24/16
+4 Wall Walks
+28 Kettlebell Swings, 24/16
+4 Wall Walks
+100 ft Kettlebell Walking Lunge, 24/16`
     },
   ],
   miercoles: [
     {
       titulo: 'Warmup',
-      contenido: `2:00 Jump Rope (easy singles, mixing in doubles)
+      contenido: `2:00 Jump Rope (singles or double unders)
 Then Into...
 *2 ROUNDS*
-5 Inchworms with a Push Up
-10 PVC Pass Throughs
-10 PVC Good Mornings
-5 Hanging Knee Raises`
+Banded 7s
+5 Scap Pull Ups
+10 Air Squats
+10 Glute Bridges`
     },
     {
-      titulo: 'Weightlifting (Clean and Jerk)',
-      contenido: `*Complete as-*
-EVERY 1:00 (5:00)
-5 Power Clean and Jerk (light)
--straight into-
-EVERY 1:00 (5:00)
-3 Power Clean and Jerk (moderate)
--straight into-
-EVERY :30 (5:00)
-1 Power Clean and Jerk (heavy)
-All reps for all lifts today are meant to be 'touch and go'.`
+      titulo: 'Custom Metcon',
+      contenido: `*For time:*
+50 Box Jump Overs, 24/20 in
+-- then --
+*5 rounds of:*
+20  V-Ups
+10 Strict Pull-ups
+-- then --
+50 Box Jump Overs, 24/20 in`
     },
     {
-      titulo: 'Custom Metcon (Reps)',
-      contenido: `Complete as many rounds as possible in 9 mins of:
-36 Double Unders
-12 Push Press, 52.5/35
-9 Toes-to-bars`
+      titulo: 'Weightlifting (Bench Press)',
+      contenido: `Bench Press 12-12-12-12
+Use the heaviest weight you can for each set.
+Rest as needed between sets.
+*Start Light and Build to Moderate-Heavy`
     },
   ],
   jueves: [
     {
       titulo: 'Warmup',
       contenido: `*2 ROUNDS*
-5 Air Squats
-5 Light Wall Balls
-5 Up Downs
-:30 Easy Row`
+10 Hip Halo Side Steps (each side)
+8 Hip Halo Glute Bridges + :02 Squeeze at the Top
+8 Alternating Dead Bugs
+6 Tempo Air Squats (:02 Down, :01 Pause)`
+    },
+    {
+      titulo: 'Skill',
+      contenido: `*8 rounds for quality of:*
+*Complete as-*
+Rowing Mechanics...
+Set 1/2 - Legs only
+Set 3/4 - Arms only
+Set 5/6 - Legs + Hips only
+Set 7/8 - Full Stroke`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `*5 rounds for time of:*
-26 Wall Balls, 20/14 lbs
-26 Burpees
-26 Air Squats
-26 Pull Ups`
-    },
-    {
-      titulo: 'Accesorio',
-      contenido: `*4 rounds for quality of:*
-24 Dumbbell Leaning Lateral Raises,  RPE 7-8
-12 Seated Dumbbell Reverse Flies,  RPE 7-8
-*Rest 1 min*`
+      contenido: `*EMOM 20 mins of:*
+1. 15/12 Row Calories
+2. 10 Back Squats, 60/42.5
+3. 15 Abmat Sit-Ups
+4. Rest`
     },
   ],
   viernes: [
     {
       titulo: 'Warmup',
-      contenido: `*2 ROUNDS*
-10 PVC Pass Throughs
-8 Roll and Reach
-6 Deadbugs
-4 Inchworms
-Then into (If time allows) …
-3 ROUNDS WITH A PVC
-5 Down & Up
-5 Elbows High & Outside
-5 Muscle Snatch
-5 Snatch Lands (2in catch)
-*After, put the PVC pipes away and grab an empty barbell.`
+      contenido: `1:00 Single Unders
+Then into…
+*2 ROUNDS*
+10 Banded Good Mornings
+10 Alternating Dead Bugs
+8 Hanging Knee Raises
+6 Light Single Arm Dumbbell Deadlifts (each)`
+    },
+    {
+      titulo: 'Weightlifting (Deadlift)',
+      contenido: `5 Clean Grip Deadlifts, pick load
+Every 1:30 for 7:30.
+No Hook Grip, No Mix Grip.
+Use ~80% of last weeks Heavy 3-Rep for all 5 sets.
+Loading should be mod-heavy.`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `5 rounds, 1 min per station, for max reps of:
-Power Snatch,  70/47.5
-Calorie Row
-V-Ups
-*Rest 1 min*
-Rotate immediately to the next station every 1 min,
-the clock does not stop or reset between stations.`
-    },
-    {
-      titulo: 'Skill',
-      contenido: `*Complete in teams of 3.*
-As many reps as possible in 12 mins of:
-Bench Press
-Athletes must use the same weight used in the workout. Switch as needed for the full 12 mins.`
+      contenido: `Every 2 mins for 10 sets, each set for time, of:
+24 Double Unders
+8 Toes-to-bars
+4 Alternating Dumbbell Devil Press, 22.5/15`
     },
   ],
   sabado: [
     {
       titulo: 'Warmup',
-      contenido: `*2 ROUNDS*
-10 Air Squats
-10 Good Mornings
-10 Box Step-Ups (5/side)
-10 Glute Bridges
-10 Dead Bugs (5/side)
-5 Broad Jumps (reset between reps)`
-    },
-    {
-      titulo: 'Weightlifting (Back Squat)',
-      contenido: `Back Squat 1x1
-Use the heaviest weight you can for the set.
-*ON A 12:00 CLOCK...*
-Build up to a Heavy 1-Rep Back Squat`
+      contenido: `2:00 easy cardio (run preferred)
+Banded 7s
+Then Into…
+5 minutes total – Each movement :20 ON / :10 OFF
+High Knees
+Butt Kicks
+Worlds Greatest Stretch - RIGHT
+Worlds Greatest Stretch - LEFT
+Good Mornings
+Jumping Jacks
+Lunges
+Up Downs
+Air Squats
+Burpees`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `*5 rounds for time of:*
-7 Back Squats, 102.5/70
-14 Box Jump Overs, 20 in
-21 Sit-ups
-Complete in teams of 2; 5 rounds each; you go-I go fashion.`
+      contenido: `*Teams of 2*
+*For time:*
+Partner Run, 1 mi
+100 Burpee Pull-ups- split
+Partner Run, 1 mi
+*Time cap: 35 mins*`
+    },
+    {
+      titulo: 'Accesorio',
+      contenido: `*4 rounds for quality of:*
+12 Goblet Spanish Squats, pick load
+15 Seated Dumbbell Calf Raises, pick load
+Superman Hold, 30 secs
+*Rest 1 min*`
     },
   ],
 };
