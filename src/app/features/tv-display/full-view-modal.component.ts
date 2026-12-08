@@ -88,6 +88,17 @@ import { WodService } from '../../core/services/wod.service';
       text-shadow: 0 0 10px rgba(0, 163, 255, 0.3);
     }
 
+    :host ::ng-deep .highlight-zone {
+      color: #00E5FF;
+      font-weight: 900;
+      background: rgba(0, 163, 255, 0.22);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      border-radius: 0.16em;
+      padding: 0 0.22em;
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+      letter-spacing: 0.02em;
+    }
+
     #full-view-container::-webkit-scrollbar {
       width: 8px;
     }

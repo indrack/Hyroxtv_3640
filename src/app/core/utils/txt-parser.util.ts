@@ -48,8 +48,8 @@ export function formatWodContent(content: string): string {
     /^All\s+\d+\s+reps unbroken.*$/i
   ];
 
-  // Patrón para prefijos como Minute 1:, Partner 1:
-  const minutePartnerRegex = /^(\s*(?:Minute|Minuto|Partner|P)\s+\d+:?)(.*)$/i;
+  // Patrón para prefijos como Minute 1:, Partner 1:, Zone 1:, Station 1:
+  const minutePartnerRegex = /^(\s*(?:Minute|Minuto|Partner|P|Zone|Zona|Station|Estaci[oó]n)\s+(?:\d+(?:[-/]\d+)?|[A-Z]\b):?)(.*)$/i;
 
   const formattedLines: string[] = [];
 
