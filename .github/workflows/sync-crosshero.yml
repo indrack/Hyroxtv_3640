@@ -56,6 +56,7 @@ jobs:
           IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
           WOD_TV_ADMIN_EMAIL: ${{ secrets.WOD_TV_ADMIN_EMAIL }}
           WOD_TV_ADMIN_PASSWORD: ${{ secrets.WOD_TV_ADMIN_PASSWORD }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
           FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL || 'https://hyrox-by-3640-default-rtdb.firebaseio.com' }}
         run: |
           # Si se ejecuta automáticamente por cron los domingos: publicar semana siguiente
@@ -88,7 +89,7 @@ jobs:
           fi
 
       - name: 📸 Guardar Capturas de Pantalla como Artefacto de Inspección
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: crosshero-screenshots

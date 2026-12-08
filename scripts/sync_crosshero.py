@@ -166,7 +166,7 @@ def parse_card_text_to_blocks(raw_text):
 
     lines = raw_text.strip().split('\n')
     header_regex = re.compile(
-        r'^(Warmup|WARM-UP|Gymnastics|Custom Metcon|Weightlifting|Accesorio|OPTIONAL ACCESSORY|Strength|Skill|Finisher|Metcon)(\s*\(.*?\))?$',
+        r'^(Warmup|WARM-UP|Warm\s+Up|Hyrox|Engine|Conditioning|Workout|WOD|Main|Cooldown|Cool\s+Down|Mobility|Gymnastics|Custom Metcon|Weightlifting|Accesorio|OPTIONAL ACCESSORY|Strength|Skill|Finisher|Metcon)(\s*\(.*?\))?$',
         re.IGNORECASE
     )
 
@@ -237,22 +237,90 @@ def dismiss_cookie_banners(page):
     except Exception:
         pass
 
+def discover_hyrox_programs(page):
+    """
+    Auto-detecta los program_id disponibles en la cuenta de CrossHero (HYROX by 3640)
+    desde /dashboard/classes para no depender de IDs hardcodeados de otro box.
+    Retorna lista de tuplas [(nombre, program_id), ...].
+    """
+    try:
+        page.goto("https://crosshero.com/dashboard/classes", wait_until="networkidle", timeout=25000)
+        dismiss_cookie_banners(page)
+        page.wait_for_timeout(800)
+
+        programs = page.evaluate("""() => {
+            const found = [];
+            const seen = new Set();
+
+            // 1. Buscar en <select> de programas (ej. #program_id, select[name*="program"])
+            const selects = document.querySelectorAll('select[name*="program"], select[id*="program"], select');
+            for (const sel of selects) {
+                for (const opt of sel.options) {
+                    const val = (opt.value || '').trim();
+                    const text = (opt.textContent || '').trim();
+                    // Los program_id de CrossHero son ObjectIds hex de 24 caracteres
+                    if (/^[a-f0-9]{24}$/i.test(val) && !seen.has(val)) {
+                        seen.add(val);
+                        found.push([text || val, val]);
+                    }
+                }
+            }
+
+            // 2. Fallback: buscar en enlaces con ?program_id=...
+            for (const a of document.querySelectorAll('a[href*="program_id="]')) {
+                try {
+                    const url = new URL(a.href, window.location.origin);
+                    const pid = url.searchParams.get('program_id');
+                    if (pid && !seen.has(pid)) {
+                        seen.add(pid);
+                        found.push([(a.innerText || pid).trim(), pid]);
+                    }
+                } catch (e) {}
+            }
+
+            return found;
+        }""")
+
+        if programs:
+            # Priorizar programas que mencionen hyrox
+            programs.sort(key=lambda item: (0 if 'hyrox' in item[0].lower() else 1, item[0].lower()))
+            print(f"🔎 Programas detectados en CrossHero ({len(programs)}):")
+            for name, pid in programs:
+                print(f"   • {name} ({pid})")
+            return programs
+    except Exception as e:
+        print(f"   ⚠️ No se pudieron auto-detectar programas: {e}")
+
+    return []
+
+
 def extract_wod_from_page(page):
     """
-    Extrae el texto del panel del WOD en la página de CrossHero classes.
+    Extrae el texto del panel del WOD en la página de CrossHero classes (CrossFit + HYROX).
     """
     try:
         dismiss_cookie_banners(page)
         page.wait_for_timeout(1000)
 
         wod_text = page.evaluate("""() => {
-            // 1. Buscar tarjetas que contengan palabras claves de CrossFit
+            const keywords = [
+                'warmup', 'warm-up', 'warm up', 'metcon', 'weightlifting',
+                'hyrox', 'zone ', 'zona ', 'station ', 'estación ', 'stage ',
+                'amrap', 'emom', 'for time', 'strength', 'conditioning',
+                'engine', 'finisher', 'wod', 'workout', 'skill', 'accesorio'
+            ];
+            const hasKeyword = (text) => {
+                const lower = text.toLowerCase();
+                return keywords.some(k => lower.includes(k));
+            };
+
+            // 1. Buscar tarjetas que contengan palabras claves de HYROX / CrossFit
             const allElements = Array.from(document.querySelectorAll('div, section, article'));
             for (const el of allElements) {
                 // Verificar que sea una tarjeta individual y no todo el body
-                if (el.children.length > 1 && el.children.length < 30 && el.offsetHeight > 80 && el.offsetWidth < 800) {
+                if (el.children.length > 1 && el.children.length < 40 && el.offsetHeight > 80 && el.offsetWidth < 900) {
                     const text = el.innerText || '';
-                    if ((text.includes('Warmup') || text.includes('Metcon') || text.includes('Weightlifting')) &&
+                    if (hasKeyword(text) &&
                         !text.includes('RESERVAR CLASE') && !text.includes('Ningún horario seleccionado')) {
                         return text;
                     }
@@ -262,7 +330,7 @@ def extract_wod_from_page(page):
             // 2. Fallback: buscar por selector de columnas de Bootstrap comunes
             for (const col of document.querySelectorAll('.col-md-6, .col-lg-6, .col-sm-12, .card-body')) {
                 const t = col.innerText || '';
-                if ((t.includes('Warmup') || t.includes('Metcon') || t.includes('Weightlifting')) && !t.includes('RESERVAS')) {
+                if (hasKeyword(t) && !t.includes('RESERVAS')) {
                     return t;
                 }
             }
@@ -680,9 +748,13 @@ def run_sync(
             print("✅ Login con PIN exitoso verificado.")
 
         # -----------------------------------------------------------------
-        # PASO 2: EXTRAER DÍAS DE LA SEMANA (MIRAFLORES + CALACOTO FALLBACK)
+        # PASO 2: EXTRAER DÍAS DE LA SEMANA (AUTO-DETECCIÓN DE PROGRAMAS HYROX)
         # -----------------------------------------------------------------
-        print(f"\n📥 [2/3] Extrayendo los 7 días de la semana...")
+        print(f"\n📥 [2/3] Detectando programas HYROX y extrayendo los 7 días de la semana...")
+        detected_programs = discover_hyrox_programs(page)
+        if not detected_programs:
+            print("   ℹ️ No se detectaron program_id explícitos; se consultará el programa por defecto de CrossHero.")
+            detected_programs = [("Default", None)]
 
         for idx, day_info in enumerate(target_dates):
             day_key = day_info['day_key']
@@ -691,34 +763,28 @@ def run_sync(
 
             print(f"\n--- 🗓️ Día {idx + 1}/7: {day_key.upper()} ({crosshero_date}) ---")
 
-            # 1. Intentar sede Miraflores
-            url_mira = f"https://crosshero.com/dashboard/classes?date={encoded_date}&program_id={PROGRAM_MIRAFLORES}"
-            print(f"   🏢 Consultando Miraflores...")
-            page.goto(url_mira, wait_until="networkidle", timeout=25000)
-            dismiss_cookie_banners(page)
+            blocks = []
+            for p_idx, (prog_name, prog_id) in enumerate(detected_programs):
+                if prog_id:
+                    url_day = f"https://crosshero.com/dashboard/classes?date={encoded_date}&program_id={prog_id}"
+                else:
+                    url_day = f"https://crosshero.com/dashboard/classes?date={encoded_date}"
 
-            day_screenshot = os.path.join(screenshots_dir, f"day_{idx+1}_{day_key}_miraflores.png")
-            page.screenshot(path=day_screenshot)
-
-            raw_wod = extract_wod_from_page(page)
-            blocks = parse_card_text_to_blocks(raw_wod)
-
-            # 2. Si Miraflores está vacío, intentar Calacoto (Fallback anti-olvido)
-            if not blocks:
-                print(f"   ⚠️ Miraflores sin WOD cargado. Consultando Calacoto como respaldo...")
-                url_cala = f"https://crosshero.com/dashboard/classes?date={encoded_date}&program_id={PROGRAM_CALACOTO}"
-                page.goto(url_cala, wait_until="networkidle", timeout=25000)
+                print(f"   🏢 Consultando programa '{prog_name}'...")
+                page.goto(url_day, wait_until="networkidle", timeout=25000)
                 dismiss_cookie_banners(page)
 
-                day_screenshot_cala = os.path.join(screenshots_dir, f"day_{idx+1}_{day_key}_calacoto.png")
-                page.screenshot(path=day_screenshot_cala)
+                safe_prog = re.sub(r'[^a-zA-Z0-9_-]+', '_', prog_name)[:20]
+                day_screenshot = os.path.join(screenshots_dir, f"day_{idx+1}_{day_key}_{p_idx}_{safe_prog}.png")
+                page.screenshot(path=day_screenshot)
 
-                raw_wod_cala = extract_wod_from_page(page)
-                blocks = parse_card_text_to_blocks(raw_wod_cala)
+                raw_wod = extract_wod_from_page(page)
+                blocks = parse_card_text_to_blocks(raw_wod)
                 if blocks:
-                    print(f"   ✅ ¡Se recuperó el WOD desde Calacoto ({len(blocks)} bloques encontrados)!")
-            else:
-                print(f"   ✅ Miraflores: {len(blocks)} bloques encontrados.")
+                    print(f"   ✅ '{prog_name}': {len(blocks)} bloques encontrados.")
+                    break
+                else:
+                    print(f"   ⚠️ '{prog_name}' sin WOD cargado.")
 
             if blocks:
                 weekly_result[day_key] = blocks
@@ -883,6 +949,17 @@ def main():
         ask_pin=args.ask_pin
     )
 
+    # Protección anti-sobrescritura: si los 7 días salieron vacíos (DESCANSO), no pisar Firebase ni wods.data.ts
+    has_real_wods = any(
+        any(b.get('titulo') != 'DESCANSO' for b in blocks)
+        for blocks in weekly_result.values()
+    )
+    if not has_real_wods:
+        print("⚠️ ADVERTENCIA: No se extrajo ningún WOD real en los 7 días. Se omite la actualización de wods.data.ts y Firebase para no borrar la programación existente.")
+        if args.publish:
+            sys.exit(1)
+        return
+
     if args.publish or args.update_offline:
         update_offline_wods_file(weekly_result)
 
@@ -891,8 +968,11 @@ def main():
         admin_pass = args.admin_password or os.environ.get("WOD_TV_ADMIN_PASSWORD")
         if not admin_mail or not admin_pass:
             print("⚠️ No se proporcionaron las credenciales completas de Administrador de WOD-TV (WOD_TV_ADMIN_EMAIL, WOD_TV_ADMIN_PASSWORD). No se pudo publicar.")
+            sys.exit(1)
         else:
-            publish_to_wod_tv(weekly_result, admin_mail, admin_pass)
+            ok = publish_to_wod_tv(weekly_result, admin_mail, admin_pass)
+            if not ok:
+                sys.exit(1)
 
 if __name__ == '__main__':
     main()
