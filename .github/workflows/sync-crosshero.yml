@@ -17,9 +17,9 @@ on:
         default: false
         type: boolean
 
-  # Sincronización automática periódica (Todos los domingos a las 17:00 UTC = 13:00 Hora Bolivia):
+  # Sincronización automática periódica (Todos los domingos a las 17:10 UTC = 13:10 Hora Bolivia, desfasado 10 min de Angular_3640 para evitar colisión de PIN):
   schedule:
-    - cron: '0 17 * * 0'
+    - cron: '10 17 * * 0'
 
 permissions:
   contents: write
@@ -52,7 +52,8 @@ jobs:
       - name: 🤖 Ejecutar Agente Extractor de CrossHero
         env:
           CROSSHERO_EMAIL: ${{ secrets.CROSSHERO_EMAIL }}
-          CROSSHERO_PASSWORD: ${{ secrets.CROSSHERO_PASSWORD }}
+          IMAP_EMAIL: ${{ secrets.IMAP_EMAIL }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
           WOD_TV_ADMIN_EMAIL: ${{ secrets.WOD_TV_ADMIN_EMAIL }}
           WOD_TV_ADMIN_PASSWORD: ${{ secrets.WOD_TV_ADMIN_PASSWORD }}
           FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL || 'https://hyrox-by-3640-default-rtdb.firebaseio.com' }}
@@ -70,7 +71,7 @@ jobs:
           fi
 
           echo "🚀 Ejecutando extractor para semana: $TARGET_WEEK con flag: $PUBLISH_FLAG"
-          python3 scripts/sync_crosshero.py --target-week "$TARGET_WEEK" $PUBLISH_FLAG
+          python3 -u scripts/sync_crosshero.py --target-week "$TARGET_WEEK" $PUBLISH_FLAG
 
       - name: 💾 Guardar Respaldo Offline wods.data.ts en el Repositorio
         if: github.event.inputs.publish_to_firebase == 'true' || github.event_name == 'schedule'
