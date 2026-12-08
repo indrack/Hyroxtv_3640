@@ -15,17 +15,25 @@ import { TvAutoScaleDirective } from '../../core/directives/tv-auto-scale.direct
     </div>
   `,
   styles: [`
+    :host {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
     .content-wrapper {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: auto;
-      max-width: 100%;
+      width: max-content;
+      max-width: 92%;
       margin: 0 auto;
       transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       opacity: 1;
       transform: scale(1);
+      transform-origin: center center;
     }
 
     .content-wrapper.animating {
@@ -49,15 +57,16 @@ import { TvAutoScaleDirective } from '../../core/directives/tv-auto-scale.direct
 
     .content-wrapper p {
       font-size: 3.8em;
-      line-height: 1.2;
+      line-height: 1.25;
       color: #fff;
       white-space: pre-wrap;
       font-weight: 400;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       text-align: left;
-      padding: 0 40px;
+      padding: 0 32px;
       margin: 0;
-      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     :host ::ng-deep strong {
@@ -85,6 +94,8 @@ import { TvAutoScaleDirective } from '../../core/directives/tv-auto-scale.direct
     }
 
     :host ::ng-deep .highlight-zone {
+      display: inline-block;
+      white-space: nowrap;
       color: #00E5FF;
       font-weight: 900;
       background: rgba(0, 163, 255, 0.22);

@@ -23,8 +23,19 @@ app-tv-container {
   overflow: hidden !important;
 }
 
-/* MEDIA QUERY FOR PORTRAIT / MOBILE PHONES / UNROTATED SCREENS */
-@media (max-width: 768px), (orientation: portrait) {
+/* LARGE NATIVE PORTRAIT TV (e.g., 1080x1920): no rotation needed, keep full TV auto-scale */
+@media (min-width: 769px) and (orientation: portrait) {
+  .tv-container {
+    transform: none !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+}
+
+/* MEDIA QUERY FOR MOBILE PHONES ONLY */
+@media (max-width: 768px) {
   .tv-container {
     transform: none !important;
     width: 100% !important;
