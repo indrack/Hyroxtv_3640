@@ -123,8 +123,8 @@ def format_wod_content(content):
     ]
     full_line_regex = re.compile('|'.join(f'(?:{p})' for p in full_line_patterns), re.IGNORECASE)
 
-    # Prefix patterns: Minute 1:, Partner 1:, Zone 1:, Station 1:
-    minute_partner_regex = re.compile(r'^(\s*(?:Minute|Minuto|Partner|P|Zone|Zona|Station|Estaci[oó]n)\s+(?:\d+(?:[-/]\d+)?|[A-Z]\b):?)(.*)$', re.IGNORECASE)
+    # Prefix patterns: Minute 1:, Partner 1:, Zone 0..N:, Station 0..N:, Stage 0..N:
+    minute_partner_regex = re.compile(r'^(\s*(?:Minute|Minuto|Partner|P|Zone|Zona|Station|Estaci[oó]n|Stage)\s+(?:\d+(?:[-/]\d+)?|[A-Z]\b):?)(.*)$', re.IGNORECASE)
 
     formatted_lines = []
 

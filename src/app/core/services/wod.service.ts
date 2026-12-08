@@ -310,8 +310,8 @@ export class WodService {
     // 4. Highlight sets/rounds/schemes/teams: (e.g. 21-15-9, 3 SETS, 2 SETS, 2 ROUNDS, AMRAP 12', AMRAP, Teams of 2, Equipos de 2)
     formatted = formatted.replace(/(\b\d+-\d+-\d+\b|\b\d+\s+(?:SETS|ROUNDS|RFT|AMRAP)\b|\bAMRAP\b|\b(?:(?:IN\s+)?TEAMS?\s+OF|EQUIPOS?\s+DE)\s+\d+\b)/gi, '<span class="highlight-rounds">$1</span>');
 
-    // 5. Highlight Hyrox Zones & Stations: (e.g. Zone 1, Zone X, Station 1, Station X, Zona 1, Estación 1)
-    formatted = formatted.replace(/(\b(?:ZONES?|ZONAS?|STATIONS?|ESTACI[OÓ]N(?:ES)?)\s+(?:\d+(?:[-/]\d+)?|[A-Z]\b):?)/gi, '<span class="highlight-zone">$1</span>');
+    // 5. Highlight Hyrox Zones, Stations & Stages: (e.g. Zone 0..N, Station 0..N, Stage 0..N, Zona 1, Estación 1)
+    formatted = formatted.replace(/(\b(?:ZONES?|ZONAS?|STATIONS?|ESTACI[OÓ]N(?:ES)?|STAGES?)\s+(?:\d+(?:[-/]\d+)?|[A-Z]\b):?)/gi, '<span class="highlight-zone">$1</span>');
 
     return formatted;
   }
