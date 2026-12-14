@@ -4,219 +4,200 @@ export const WODS_DATA: DayWods = {
   domingo: [
     {
       titulo: 'Warmup',
-      contenido: `Work 00:45 · Rest 00:20 · Rounds 5
-*Station 1*
-00:45 Bootstrapper
-*Station 2*
-00:45 90-90 Transitions
-*Station 3*
-00:45 InchWorm+Push-Up
-*Station 4*
-00:45 Low Squat T Spine Rotations
-*Station 5*
-00:45 Lateral Lunges`
+      contenido: `*2 ROUNDS*
+8 Banded Good Mornings
+8 Ring Rows
+7 Banded Pull-Aparts
+7 Banded Face Pulls
+7 Banded Straight-Arm Pulldowns
+6 Lateral Box Step-Overs (Low Box)`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `Work 02:00 · Rest 00:40 · Rounds 15
-*Zone 1*
-Max m RowErg
-*Zone 2*
-Max m Sled Pull
-*Zone 3*
-Max m SkiErg
-*Zone 4*
-10x Alt DB Snatches
-5x Burpees
-*Zone 5*
-10x DB Goblet Squats
-Max reps Wallballs`
+      contenido: `Complete as many rounds as possible in 12 mins of:
+30 Lateral Box Step Overs, 24/20 in
+10 Strict Pull-ups`
+    },
+    {
+      titulo: 'Weightlifting (Bench Press)',
+      contenido: `Bench Press 3-3-3-3-3-3
+Use the heaviest weight you can for each set.
+Rest as needed between sets.
+*Start Moderate and Build to Moderate-Heavy`
     },
   ],
   lunes: [
     {
       titulo: 'Warmup',
-      contenido: `Work 00:45 · Rest 00:15 · Rounds 5
-*Zone 1*
-00:45 Cat-Cow
-*Zone 2*
-00:45 InchWorms+Push-Up
-*Zone 3*
-00:45 Low Squat T Spine Rotations
-*Zone 4*
-00:45 KB Romanian Deadlifts
-*Zone 5*
-00:45 Situp to Glute Bridges`
+      contenido: `*2 ROUNDS*
+10 Air Squats
+5 Broad Jumps
+5 Inchworms
+5 PVC Pass-Throughs
+INTO…
+With an Empty Barbell:
+5 Clean-Grip RDLs
+5 Jump & Shrugs
+5 Muscle Cleans
+5 Front Squats
+5 Hang Squat Cleans`
+    },
+    {
+      titulo: 'Weightlifting (Hang Squat Clean)',
+      contenido: `Hang Squat Clean 3-3-3-3-3
+Use the heaviest weight you can for each set.
+Rest 1 min between sets.
+*Start Moderate and build up to a Moderate-Heavy Triple.
+All reps must be cycled unbroken.`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `Work 01:45 · Rest 00:30 · Rounds 18
-*Zone 1*
-1A
-5 Situps
-10 Floor Press
-1B
-01:45 RowErg @ RPE 8
-*Zone 2*
-2A
-01:45 Sled Pull
-2B
-01:45 SkiErg@ RPE 8
-*Zone 3*
-3A
-12 KB Deadlifts to High Pull
-12 KB Gorilla Row
-3B
-300m Run @ RPE 8
-Athletes complete each station 3 times before moving to the next zone.`
+      contenido: `*7 rounds for time of:*
+7 Handstand Push-ups
+7 Hang Squat Cleans, 52.5/35`
     },
   ],
   martes: [
     {
       titulo: 'Warmup',
-      contenido: `Work 00:45 · Rest 00:20 · Rounds 5
-*Station 1*
-00:45 Glute Bridge Reachover
-*Station 2*
-00:45 Double jumping Jacks
-*Station 3*
-00:45 MedBall Thurster
-*Station 4*
-00:45 Speed Skaters
-*Station 5*
-00:45 Extreme Mountain Climbers with Pushups`
+      contenido: `*2 ROUNDS*
+:45 Jump Rope
+5 Inchworms
+5 Up-Downs
+10 Banded Pull Aparts
+5 Scapular Pull Ups
+5 Beat Swings
+Finish with 3-5 Burpees to Target`
+    },
+    {
+      titulo: 'Gymnastics (Bar Muscle-up)',
+      contenido: `Chest-to-Bar & Bar Muscle-Up Teaching
+Today's primary teaching focus is the gymnastics kip and how it translates into the chest-to-bar pull up and bar muscle up.
+5 Scapular Pull Ups: Establish active shoulders and engage the lats.
+5 Beat Swings: Practice a controlled hollow-to-arch motion.
+3 Kip Swings + 3 Hip Drives: Increase the power of the kip and emphasize pressing down on the bar.
+3 Kipping Pull Ups: Use the kip to elevate the body above the bar.
+3 Chest-to-Bar Pull Ups: Increase the height of the pull and work toward chest contact.`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `*AMRAP 12:00*
-*Zone 1*
-Max m KB Farmer's Carry
-25xWallballs
-Rest 02:00
-*AMRAP 12:00*
-*Zone 2*
-200m Run
-10 BB Plate Ground To Overhead (GTOH)
-0:30 BB OH Plate Hold`
+      contenido: `EVERY 8:00 (3 SETS)
+150 Single Unders
+15 Burpee to Target
+9 Bar Muscle Ups
+15 Burpee to Target
+150 Single Unders`
     },
   ],
   miercoles: [
     {
       titulo: 'Warmup',
-      contenido: `Work 00:40 · Rest 00:15 · Rounds 5
-*Station 1*
-00:40 Situp to Glute Bridges
-*Station 2*
-00:40 Deadbug
-*Station 3*
-00:40 Push-ups
-*Station 4*
-00:40 Cardio Choice
-*Station 5*
-00:40 90-90 Transitions`
+      contenido: `10 Double Jumping Jacks
+10 Hip Halo Lateral Walks (each way)
+5 Inchworms
+:20 Hollow Hold
+10 Walking Lunges
+10 Sit-Ups
+10 Empty Bar Back Squats`
     },
     {
-      titulo: 'Custom Metcon',
-      contenido: `Work 19:00
-*Teams of 2*
-*Zone 1*
-Parter 1
-Max m SkiErg
-*Partner 2*
-300m Run
-Rest 02:00
-Work 19:00
-*Zone 2*
-Parter 1
-50m Sandbag Walking Lunges
-Parter 2
-Max m RowErg`
+      titulo: 'Weightlifting (Back Squat)',
+      contenido: `10 Back Squats
+*Every 1 min for 5 mins.*
+Use the Monthly Challenge Weight (60/42.5, 52.5/35, 42.5/30)
+or a light-moderate weight that can be completed in under :20 seconds`
+    },
+    {
+      titulo: 'Custom Metcon (Rondas)',
+      contenido: `Complete as many rounds as possible in 15 mins of:
+10 Burpees over Line
+20 Walking Lunges
+20 Sit-ups`
     },
   ],
   jueves: [
     {
       titulo: 'Warmup',
-      contenido: `Work 00:45 · Rest 00:20 · Rounds 5
-*Station 1*
-00:45 SkiErg
-*Station 2*
-00:45 Bird Dogs
-*Station 3*
-00:45 Lateral Lunges
-*Station 4*
-00:45 Lunge and Twist
-*Station 5*
-00:45 Greatets World Stretch`
+      contenido: `1:00 Single Unders
+Then into…
+2 ROUNDS (With Empty Barbell
+5 PVC Pass Throughs
+5 Snatch-Grip Down and Finish
+5 Snatch-Grip Elbows High and Outside
+5 Muscle Snatches
+5 Snatch Lands
+3 Hang Power Snatches (Empty Bar)
+3 Power Snatches from the Floor (Empty Bar)`
+    },
+    {
+      titulo: 'Weightlifting (Power Snatch)',
+      contenido: `Power Snatch 3-3-3-3-3
+Use the heaviest weight you can for each set.
+Rest 1 min between sets.
+*Start Moderate and build up to a Moderate-Heavy Triple.
+All reps must be completed as singles (Sub 30 seconds).`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `Rep/Interval Scheme: 1:15 Work/ 25s Rest, 24 Rounds (3 Circuits)
-Work 01:15 · Rest 00:25 · Rounds 24
-*Zone 1*
-8 Sandbag Jump Squat
-*Zone 2*
-12.5m Arms Only Sled Pull
-*Zone 3*
-Max m RowErg
-*Zone 4*
-Max reps Kettlebell 1 Arm Row
-*Zone 5*
-Max reps Wallballs
-*Zone 6*
-8 DB Thrusters
-*Zone 7*
-Max reps Pushups`
+      contenido: `*For time:*
+50 Double Unders
+5 Power Snatches, 75/52.5
+40 Double Unders
+4 Power Snatches, 75/52.5
+30 Double Unders
+3 Power Snatches, 75/52.5
+20 Double Unders
+2 Power Snatches, 75/52.5
+10 Double Unders
+1 Power Snatch, 75/52.5`
     },
   ],
   viernes: [
     {
       titulo: 'Warmup',
-      contenido: `*2 Rounds*
-00:45 Cardio Choice
-10 Sandbag Good Morning
-10 Situp to Glute Bridges
-10 Rotational Push-ups
-10 Bowler Lunges`
+      contenido: `*2 ROUNDS*
+100m Easy Run
+20m High Knees
+20m Butt Kicks
+10 Alternating Samson Lunges
+10 Cossack Squats
+10 Air Squats
+Kelly
+5 Rounds For Time
+400 Meter Run
+30 Box Jumps (20/14 in)
+30 Wall Ball Shots (20/14 lb)`
     },
     {
-      titulo: 'Custom Metcon',
-      contenido: `Work 01:00 · Rest 00:30 · Rounds 24
-*Zone 1*
-01:00 Row Sprint
-01:00 Sandbag reverse Lunges
-*Zone 2*
-01:00 DB Floor Press
-01:00 Speed Skaters
-*Zone 3*
-01:00 Underhand Sled Push
-01:00 Hollow Body Up and Over
-*Zone 4*
-01:00 Ski Erg Sprint
-01:00 Wallballs`
+      titulo: 'Accesorio',
+      contenido: `Every 1 min for 8 mins, alternating between:
+12 Dumbbell Hammer Curls, pick load/moderate
+15 Banded Face Pulls`
     },
   ],
   sabado: [
     {
       titulo: 'Warmup',
-      contenido: `Work 04:00
-4 Cat-Cow
-8 Bird Dog
-16 Low Plank Hip Rotations
-8 Rotational Push-ups`
+      contenido: `*2 ROUNDS*
+5/side Samson Lunge
+10 Plate Ground to Overhead (light/controlled)
+10 second Push Up to Down Dog
+5 Kettlebell Swings (build in round 2)`
     },
     {
       titulo: 'Custom Metcon',
-      contenido: `Work 08:00 · Rest 01:00 · Rounds 3
-*Zone 1*
-3 Burpees Chest to Floor
-3 DB Thrusters
-*Zone 2*
-20xSandbag Step Ups
-20mSandbag Walking Lunges
-*Zone 3*
-10 KB Pullover Situp
-10 KB Squat Jacks
-5 KB High Pull`
+      contenido: `EMOM
+1. 12/10 Row Calories
+2. 15 Kettlebell Swings, 53/35 lbs
+3. 10 Push-ups
+4. Rest`
+    },
+    {
+      titulo: 'Accesorio',
+      contenido: `For quality:
+Elbow Plank Hold, 3 mins
+Every time you break complete:
+10 Goblet Spanish Squats, light db/kb`
     },
   ],
 };
